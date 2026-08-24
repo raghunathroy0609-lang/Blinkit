@@ -1,0 +1,182 @@
+table 'BlinkIT Grocery Data'
+	lineageTag: b5b19598-be02-4518-baa1-52dae9d210f9
+
+	measure 'Total Sales' = ```
+			
+			            SUM('BlinkIT Grocery Data'[Sales])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4fc3eb60-9522-4be1-80c0-e4ecec7ce4b2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Sales' = AVERAGE('BlinkIT Grocery Data'[Sales])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 07dee11b-ccff-417f-877f-f7173d5aa47e
+
+	measure 'Total Items' = COUNTROWS('BlinkIT Grocery Data')
+		formatString: 0
+		lineageTag: fb3a20b0-865a-4c19-8c62-a9ee61c226c4
+
+	measure 'AVG Rating' = AVERAGE('BlinkIT Grocery Data'[Rating])
+		lineageTag: 0a7f5d95-73f6-4aa5-95a8-3a0ffe6db736
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lowest Performing Item Cateogory' =
+			CALCULATE(SELECTEDVALUE('BlinkIT Grocery Data'[Item Type],
+			                                TOPN(1,ALL('BlinkIT Grocery Data'[Item Type]),[Total Sales],ASC)))
+		lineageTag: 04e72f65-c117-43bd-9372-771c2bb32aec
+
+	measure 'Top Category sales' = ```
+			MAXX(TOPN(1, SUMMARIZE('BlinkIT Grocery Data','BlinkIT Grocery Data'[Item Type],
+			              "SalesValue", [Total Sales]),[SalesValue],DESC),[SalesValue]) 
+			```
+		lineageTag: d7f28e60-3141-4840-9f7e-927fdc730f9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lowest Category sales' = ```
+			MAXX(TOPN(1, SUMMARIZE('BlinkIT Grocery Data','BlinkIT Grocery Data'[Item Type],
+			              "SalesValue", [Total Sales]),[SalesValue],ASC),[SalesValue]) 
+			```
+		lineageTag: 67f6b458-48a8-42b7-822f-587e40a10bc6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top Performing Item Cateogory' =
+			CALCULATE(SELECTEDVALUE('BlinkIT Grocery Data'[Item Type],
+			                                TOPN(1,ALL('BlinkIT Grocery Data'[Item Type]),[Total Sales],DESC)))
+		lineageTag: 146dff87-1101-4325-a6a9-f2c1d605fa22
+
+	measure 'Fat Contribution %' = DIVIDE([Total Sales],CALCULATE([Total Sales],ALL('BlinkIT Grocery Data'[Item Fat Content])))
+		lineageTag: 4834206e-e387-4fff-adf6-b8ec51f9d027
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Item Fat Content'
+		dataType: string
+		lineageTag: eacbd830-3688-437a-8fa3-c785d04233e9
+		summarizeBy: none
+		sourceColumn: Item Fat Content
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Identifier'
+		dataType: string
+		lineageTag: dd5081a6-777a-42d0-a49a-6e85b3b6f113
+		summarizeBy: none
+		sourceColumn: Item Identifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: ebdd3199-7a4c-45a8-8325-27615ce267a1
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlet Establishment Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 994592ed-e6c4-454b-a111-536a2d09c66e
+		summarizeBy: sum
+		sourceColumn: Outlet Establishment Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlet Identifier'
+		dataType: string
+		lineageTag: 59f8cf27-4e41-47e2-a626-dd481c0e230b
+		summarizeBy: none
+		sourceColumn: Outlet Identifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlet Location Type'
+		dataType: string
+		lineageTag: 472d9a4f-27f0-4e34-b553-70f37f8d48e6
+		summarizeBy: none
+		sourceColumn: Outlet Location Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlet Size'
+		dataType: string
+		lineageTag: d786dd78-0b35-4f55-8c79-734e110079c8
+		summarizeBy: none
+		sourceColumn: Outlet Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlet Type'
+		dataType: string
+		lineageTag: 7ab5b56a-6700-4b34-bb47-cf616927f915
+		summarizeBy: none
+		sourceColumn: Outlet Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Visibility'
+		dataType: double
+		lineageTag: 41da5db0-7046-41bc-a14c-cd2dd05e515b
+		summarizeBy: sum
+		sourceColumn: Item Visibility
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Item Weight'
+		dataType: double
+		lineageTag: 0bdb023d-3926-4930-aed4-81ec0d2a2ba1
+		summarizeBy: sum
+		sourceColumn: Item Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sales
+		dataType: double
+		lineageTag: 1f794c97-e9d2-4ce8-850c-7b686d04edb1
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a900853-cd1e-4f7b-ae91-2730a4acdd82
+		summarizeBy: sum
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'BlinkIT Grocery Data' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\devha\Downloads\BlinkIT Grocery Data.xlsx"), null, true),
+				    #"BlinkIT Grocery Data_Sheet" = Source{[Item="BlinkIT Grocery Data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"BlinkIT Grocery Data_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Item Fat Content", type text}, {"Item Identifier", type text}, {"Item Type", type text}, {"Outlet Establishment Year", Int64.Type}, {"Outlet Identifier", type text}, {"Outlet Location Type", type text}, {"Outlet Size", type text}, {"Outlet Type", type text}, {"Item Visibility", type number}, {"Item Weight", type number}, {"Sales", type number}, {"Rating", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","LF","Low Fat",Replacer.ReplaceText,{"Item Fat Content"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Low fat","Low Fat",Replacer.ReplaceText,{"Item Fat Content"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","low fat","Low Fat",Replacer.ReplaceText,{"Item Fat Content"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value2","reg","Regular",Replacer.ReplaceText,{"Item Fat Content"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value4",{{"Item Visibility", type number}}),
+				    #"Rounded Off1" = Table.TransformColumns(#"Changed Type1",{{"Item Visibility", each Number.Round(_, 3), type number}}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Rounded Off1",null,0,Replacer.ReplaceValue,{"Item Weight"})
+				in
+				    #"Replaced Value3"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

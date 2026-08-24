@@ -1,0 +1,50 @@
+table Metrics
+	lineageTag: 945f68b7-89e3-4239-8562-9e9bf3b7eabe
+
+	column Parameter
+		lineageTag: e9e13861-09b2-45ae-9a92-035682349a7d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 2faf1efe-149d-4d4e-88bd-61a68d88913c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7b3bb872-3845-4512-9a71-5452092c0db8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source =
+				{
+				    ("Total Sales", NAMEOF('BlinkIT Grocery Data'[Total Sales]), 0),
+				    ("Average Sales", NAMEOF('BlinkIT Grocery Data'[Average Sales]), 1),
+				    ("Total Items", NAMEOF('BlinkIT Grocery Data'[Total Items]), 2),
+				    ("AVG Rating", NAMEOF('BlinkIT Grocery Data'[AVG Rating]), 3)
+				}
+
+	annotation PBI_Id = aaebd6da4adf463c8acea649d17077b8
+
